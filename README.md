@@ -81,3 +81,48 @@ Your final repository should include:
 - presentation or recording, according to Canvas instructions
 
 If your repository is private, make sure the instructor has access before submitting the link.
+
+## Milestone 2: Data Integration and Preliminary ABT
+
+**Status:** Completed – November 13, 2026
+
+### Project Progress
+
+- Cleaned and standardized the Olist source data.
+- Aggregated order items, payments, and reviews before integration.
+- Constructed a preliminary ABT with one row per order.
+- Validated joins, row counts, duplicate keys, and missingness.
+- Independently verified pandas aggregations using DuckDB SQL.
+- Documented all variables and established data leakage controls.
+
+### Key Results
+
+| Metric | Result |
+|---|---:|
+| ABT rows | 25,000 |
+| ABT columns | 42 |
+| Unique order IDs | 25,000 |
+| Duplicate order IDs | 0 |
+| Target-eligible orders | 24,222 |
+| Late orders | 1,918 |
+| Late delivery rate | 7.92% |
+| Candidate predictors | 20 |
+| Excluded leakage columns | 10 |
+
+### Milestone 2 Deliverables
+
+- [Updated Project Notebook](notebooks/olist_project_starter.ipynb)
+- [Preliminary ABT](outputs/olist_preliminary_abt.csv)
+- [Data Dictionary](outputs/olist_data_dictionary.csv)
+
+### Reproducibility
+
+Install the required Python packages using:
+
+    pip install -r requirements.txt
+
+Open the project notebook and restart the kernel before running all cells. DuckDB SQL validation requires no external database account or connection string.
+
+### Next Step
+
+Milestone 3 will focus on preparing the modeling dataset, addressing class imbalance, finalizing the late-delivery definition, and developing an initial classification model.
