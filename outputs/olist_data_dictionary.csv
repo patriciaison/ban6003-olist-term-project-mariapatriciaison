@@ -1,43 +1,43 @@
-column_name,data_type,description,source,transformation_or_derivation,missing_pct,modeling_role
-order_id,str,Unique order identifier; primary key of the ABT,orders,none,0.0,Identifier
-customer_id,str,Customer record attached to this order,orders,join key to customers,0.0,Identifier
-order_status,str,Final order status,orders,none; leakage for delivered_late,0.0,Excluded - Data Leakage
-order_purchase_timestamp,datetime64[us],Date and time the order was placed,orders,parsed to datetime,0.0,Descriptive / Not Selected
-order_approved_at,datetime64[us],Date and time payment was approved,orders,parsed to datetime,0.16,Descriptive / Not Selected
-order_delivered_carrier_date,datetime64[us],Date the order was handed to the carrier,orders,parsed to datetime; leakage,1.81,Excluded - Data Leakage
-order_delivered_customer_date,datetime64[us],Date the order reached the customer,orders,parsed to datetime; used for target,3.1,Excluded - Data Leakage
-order_estimated_delivery_date,datetime64[us],Delivery date promised to the customer,orders,parsed to datetime,0.0,Descriptive / Not Selected
-carrier_before_purchase_flag,Int64,1 if carrier date is earlier than purchase date,orders,derived data quality flag,1.81,Excluded - Data Leakage
-delivered_before_carrier_flag,Int64,1 if delivery date is earlier than carrier date,orders,derived data quality flag; leakage,3.1,Excluded - Data Leakage
-customer_unique_id,str,Person-level customer id; repeats for repeat buyers,customers,joined on customer_id,0.0,Identifier
-customer_zip_code_prefix,int64,Customer zip code prefix,customers,joined on customer_id,0.0,Descriptive / Not Selected
-customer_city,str,Customer city,customers,stripped and lowercased,0.0,Descriptive / Not Selected
-customer_state,str,Customer state code,customers,stripped and uppercased,0.0,Candidate Predictor
-geolocation_zip_code_prefix,float64,Zip prefix matched in the geolocation table,geolocation_zip_prefix,left join on zip prefix,0.34,Descriptive / Not Selected
-customer_lat,float64,Customer zip-prefix latitude,geolocation_zip_prefix,renamed from geolocation_lat,0.34,Candidate Predictor
-customer_lng,float64,Customer zip-prefix longitude,geolocation_zip_prefix,renamed from geolocation_lng,0.34,Candidate Predictor
-customer_geo_source_records,float64,Number of raw geolocation records behind the prefix,geolocation_zip_prefix,renamed,0.34,Descriptive / Not Selected
-order_item_count,float64,Number of item lines in the order,order_items,COUNT by order_id,0.84,Candidate Predictor
-product_count,float64,Distinct products in the order,order_items,nunique by order_id,0.84,Candidate Predictor
-seller_count,float64,Distinct sellers in the order,order_items,nunique by order_id,0.84,Candidate Predictor
-category_count,float64,Distinct product categories in the order,order_items + products + translations,nunique by order_id,0.84,Candidate Predictor
-seller_state_count,float64,Distinct seller states in the order,order_items + sellers,nunique by order_id,0.84,Candidate Predictor
-item_price_total,float64,Total item price,order_items,SUM by order_id,0.84,Candidate Predictor
-freight_total,float64,Total freight charged,order_items,SUM by order_id,0.84,Candidate Predictor
-product_weight_mean_g,float64,Average product weight in grams,order_items + products,mean by order_id,0.84,Candidate Predictor
-payment_record_count,int64,Number of payment records,order_payments,COUNT by order_id,0.0,Candidate Predictor
-payment_total,float64,Total amount paid,order_payments,SUM by order_id,0.0,Candidate Predictor
-payment_installments_max,int64,Largest number of installments,order_payments,MAX by order_id,0.0,Candidate Predictor
-payment_type_count,int64,Distinct payment types used,order_payments,nunique by order_id,0.0,Candidate Predictor
-review_record_count,float64,Number of review records,order_reviews,size by order_id; leakage,0.81,Excluded - Data Leakage
-review_score_mean,float64,Average review score (1-5),order_reviews,mean by order_id; leakage,0.81,Excluded - Data Leakage
-review_comment_present,float64,1 if any review had a comment,order_reviews,max of flag by order_id; leakage,0.81,Excluded - Data Leakage
-purchase_month,int32,Month of purchase (1-12),derived,from order_purchase_timestamp,0.0,Candidate Predictor
-purchase_dayofweek,int32,Day of week of purchase (0 = Monday),derived,from order_purchase_timestamp,0.0,Candidate Predictor
-promised_delivery_days,int64,Days between purchase and estimated delivery,derived,estimated date minus purchase,0.0,Candidate Predictor
-delivery_days,float64,Days between purchase and actual delivery,derived,actual date minus purchase; leakage,3.1,Excluded - Data Leakage
-delivered_late,Int64,"Target: 1 if delivered after the estimated date, 0 if on time",derived,defined only for delivered orders with both dates,3.11,Target
-high_review_score,Int64,1 if average review score is 4 or higher,derived,alternative target; leakage for delivered_late,0.81,Excluded - Data Leakage
-freight_to_price_ratio,float64,Freight total divided by item price total,derived,freight_total / item_price_total,0.84,Candidate Predictor
-multi_seller_order,Int64,1 if the order has more than one seller,derived,seller_count > 1,0.84,Candidate Predictor
-purchase_year_month,str,Year and month of purchase,derived,period of order_purchase_timestamp,0.0,Descriptive / Not Selected
+column_name,data_type,description,source,transformation_or_derivation,missing_pct,modeling_role,notes_or_concerns
+order_id,str,Unique order identifier; primary key of the ABT,orders,none,0.0,Identifier,Key or identifier only. Never used as a predictor.
+customer_id,str,Customer record attached to this order,orders,join key to customers,0.0,Identifier,Key or identifier only. Never used as a predictor.
+order_status,str,Final order status,orders,none; leakage for delivered_late,0.0,Excluded - Data Leakage,Not available at order approval. Excluded from the feature set to prevent leakage. Final status is not known at order approval.
+order_purchase_timestamp,datetime64[us],Date and time the order was placed,orders,parsed to datetime,0.0,Descriptive / Not Selected,Kept for description and traceability; not used as a model input.
+order_approved_at,datetime64[us],Date and time payment was approved,orders,parsed to datetime,0.16,Descriptive / Not Selected,Kept for description and traceability; not used as a model input.
+order_delivered_carrier_date,datetime64[us],Date the order was handed to the carrier,orders,parsed to datetime; leakage,1.81,Excluded - Data Leakage,Not available at order approval. Excluded from the feature set to prevent leakage.
+order_delivered_customer_date,datetime64[us],Date the order reached the customer,orders,parsed to datetime; used for target,3.1,Excluded - Data Leakage,Not available at order approval. Excluded from the feature set to prevent leakage.
+order_estimated_delivery_date,datetime64[us],Delivery date promised to the customer,orders,parsed to datetime,0.0,Descriptive / Not Selected,"Kept for description and traceability; not used as a model input. Stored at 00:00:00 for all rows, which supports interpreting it as a promised delivery day rather than a deadline time."
+carrier_before_purchase_flag,Int64,1 if carrier date is earlier than purchase date,orders,derived data quality flag,1.81,Excluded - Data Leakage,Not available at order approval. Excluded from the feature set to prevent leakage. Flags a timeline anomaly. 57 eligible orders carry an anomaly flag; these rows are retained for traceability.
+delivered_before_carrier_flag,Int64,1 if delivery date is earlier than carrier date,orders,derived data quality flag; leakage,3.1,Excluded - Data Leakage,Not available at order approval. Excluded from the feature set to prevent leakage. Flags a timeline anomaly. Retained for traceability and recorded as a limitation.
+customer_unique_id,str,Person-level customer id; repeats for repeat buyers,customers,joined on customer_id,0.0,Identifier,Key or identifier only. Never used as a predictor.
+customer_zip_code_prefix,int64,Customer zip code prefix,customers,joined on customer_id,0.0,Descriptive / Not Selected,Kept for description and traceability; not used as a model input.
+customer_city,str,Customer city,customers,stripped and lowercased,0.0,Descriptive / Not Selected,Kept for description and traceability; not used as a model input.
+customer_state,str,Customer state code,customers,stripped and uppercased,0.0,Candidate Predictor,"Available at order approval and eligible as a model input. 27 states with very uneven volume (SP has 10,135 orders, AP has 20), so estimates for small states are unstable."
+geolocation_zip_code_prefix,float64,Zip prefix matched in the geolocation table,geolocation_zip_prefix,left join on zip prefix,0.34,Descriptive / Not Selected,Kept for description and traceability; not used as a model input.
+customer_lat,float64,Customer zip-prefix latitude,geolocation_zip_prefix,renamed from geolocation_lat,0.34,Candidate Predictor,Available at order approval and eligible as a model input. Missing values are median-imputed inside the model pipeline using training-set values only. The exported ABT preserves the missing values. Approximate zip-prefix centroid rather than an exact customer address.
+customer_lng,float64,Customer zip-prefix longitude,geolocation_zip_prefix,renamed from geolocation_lng,0.34,Candidate Predictor,Available at order approval and eligible as a model input. Missing values are median-imputed inside the model pipeline using training-set values only. The exported ABT preserves the missing values. Approximate zip-prefix centroid rather than an exact customer address.
+customer_geo_source_records,float64,Number of raw geolocation records behind the prefix,geolocation_zip_prefix,renamed,0.34,Descriptive / Not Selected,Kept for description and traceability; not used as a model input.
+order_item_count,float64,Number of item lines in the order,order_items,COUNT by order_id,0.84,Candidate Predictor,Available at order approval and eligible as a model input.
+product_count,float64,Distinct products in the order,order_items,nunique by order_id,0.84,Candidate Predictor,Available at order approval and eligible as a model input.
+seller_count,float64,Distinct sellers in the order,order_items,nunique by order_id,0.84,Candidate Predictor,Available at order approval and eligible as a model input.
+category_count,float64,Distinct product categories in the order,order_items + products + translations,nunique by order_id,0.84,Candidate Predictor,Available at order approval and eligible as a model input.
+seller_state_count,float64,Distinct seller states in the order,order_items + sellers,nunique by order_id,0.84,Candidate Predictor,Available at order approval and eligible as a model input.
+item_price_total,float64,Total item price,order_items,SUM by order_id,0.84,Candidate Predictor,Available at order approval and eligible as a model input.
+freight_total,float64,Total freight charged,order_items,SUM by order_id,0.84,Candidate Predictor,Available at order approval and eligible as a model input.
+product_weight_mean_g,float64,Average product weight in grams,order_items + products,mean by order_id,0.84,Candidate Predictor,"Available at order approval and eligible as a model input. Missing values are median-imputed inside the model pipeline using training-set values only. The exported ABT preserves the missing values. Average product weight per order, not total shipment weight."
+payment_record_count,int64,Number of payment records,order_payments,COUNT by order_id,0.0,Candidate Predictor,Available at order approval and eligible as a model input.
+payment_total,float64,Total amount paid,order_payments,SUM by order_id,0.0,Candidate Predictor,Available at order approval and eligible as a model input.
+payment_installments_max,int64,Largest number of installments,order_payments,MAX by order_id,0.0,Candidate Predictor,Available at order approval and eligible as a model input.
+payment_type_count,int64,Distinct payment types used,order_payments,nunique by order_id,0.0,Candidate Predictor,Available at order approval and eligible as a model input.
+review_record_count,float64,Number of review records,order_reviews,size by order_id; leakage,0.81,Excluded - Data Leakage,Not available at order approval. Excluded from the feature set to prevent leakage.
+review_score_mean,float64,Average review score (1-5),order_reviews,mean by order_id; leakage,0.81,Excluded - Data Leakage,Not available at order approval. Excluded from the feature set to prevent leakage.
+review_comment_present,float64,1 if any review had a comment,order_reviews,max of flag by order_id; leakage,0.81,Excluded - Data Leakage,Not available at order approval. Excluded from the feature set to prevent leakage.
+purchase_month,int32,Month of purchase (1-12),derived,from order_purchase_timestamp,0.0,Candidate Predictor,Available at order approval and eligible as a model input.
+purchase_dayofweek,int32,Day of week of purchase (0 = Monday),derived,from order_purchase_timestamp,0.0,Candidate Predictor,Available at order approval and eligible as a model input.
+promised_delivery_days,int64,Days between purchase and estimated delivery,derived,estimated date minus purchase,0.0,Candidate Predictor,Available at order approval and eligible as a model input. Derived from the estimated delivery date and purchase timestamp in whole days. Longer promised windows are associated with lower odds of being late.
+delivery_days,float64,Days between purchase and actual delivery,derived,actual date minus purchase; leakage,3.1,Excluded - Data Leakage,Not available at order approval. Excluded from the feature set to prevent leakage.
+delivered_late,Int64,"Binary target. 1 if the order arrived on a later calendar day than its estimated delivery date, 0 otherwise. Defined only for eligible delivered orders.",derived,"order_delivered_customer_date.dt.normalize() > order_estimated_delivery_date.dt.normalize(), computed only where order_status == 'delivered' and both dates are present. Replaces the Milestone 2 timestamp comparison.",3.11,Target,"Target variable, defined only for eligible delivered orders (24,222 of 25,000); 6.57% positive class. The Milestone 2 timestamp definition classified 326 same-day arrivals as late."
+high_review_score,Int64,1 if average review score is 4 or higher,derived,alternative target; leakage for delivered_late,0.81,Excluded - Data Leakage,Not available at order approval. Excluded from the feature set to prevent leakage.
+freight_to_price_ratio,float64,Freight total divided by item price total,derived,freight_total / item_price_total,0.84,Candidate Predictor,Available at order approval and eligible as a model input. Derived as freight_total / item_price_total; undefined where item price is missing or non-positive.
+multi_seller_order,Int64,1 if the order has more than one seller,derived,seller_count > 1,0.84,Candidate Predictor,Available at order approval and eligible as a model input.
+purchase_year_month,str,Year and month of purchase,derived,period of order_purchase_timestamp,0.0,Descriptive / Not Selected,Kept for description and traceability; not used as a model input.
