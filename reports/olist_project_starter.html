@@ -7816,7 +7816,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Setup">Setup<a class="anchor-link" href="#Setup">¶</a></h2>
+<h2 id="Setup">Setup<a class="anchor-link" href="#Setup">¶</a></h2><p>These cells import the required packages and set the input and output paths. The written report pauses here and resumes at Section 2; the cells in between produce the profiling evidence that Sections 3 and 4 summarize.</p>
 </div>
 </div>
 </div>
@@ -7855,7 +7855,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Load-Data">Load Data<a class="anchor-link" href="#Load-Data">¶</a></h2><p>Read each provided table. Keep the original row meaning in mind before joining tables.</p>
+<h2 id="Load-Data">Load Data<a class="anchor-link" href="#Load-Data">¶</a></h2><p>The nine raw Olist tables are read from <code>data/</code> without modification. Their original row meanings are listed in Section 3, and they matter here because the item, payment, and review tables hold several rows per order and must be aggregated before any join to order level.</p>
 </div>
 </div>
 </div>
@@ -7904,7 +7904,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Basic-Data-Profile">Basic Data Profile<a class="anchor-link" href="#Basic-Data-Profile">¶</a></h2><p>Use this section for your first pass through row counts, columns, data types, missingness, duplicates, and suspicious values.</p>
+<h2 id="Basic-Data-Profile">Basic Data Profile<a class="anchor-link" href="#Basic-Data-Profile">¶</a></h2><p>The first pass over every table records row and column counts, data types, missing values, duplicate rows, and suspicious values. Section 4 summarizes the findings; the tables below are the underlying evidence.</p>
 </div>
 </div>
 </div>
@@ -8564,7 +8564,8 @@ translations: 71 rows x 2 columns
 <div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">profile_rows</span> <span class="o">=</span> <span class="p">[]</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"Row counts, column counts, duplicate rows, and missing cells by source table:</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">profile_rows</span> <span class="o">=</span> <span class="p">[]</span>
 <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">df</span> <span class="ow">in</span> <span class="n">tables</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
     <span class="n">profile_rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
         <span class="s1">'table'</span><span class="p">:</span> <span class="n">name</span><span class="p">,</span>
@@ -8583,6 +8584,14 @@ translations: 71 rows x 2 columns
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Row counts, column counts, duplicate rows, and missing cells by source table:
+
+</pre>
+</div>
+</div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
 <div class="jp-OutputPrompt jp-OutputArea-prompt">Out[4]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
@@ -10214,8 +10223,7 @@ translations
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="5.2-What-the-Cleaning-Work-Had-to-Address">5.2 What the Cleaning Work Had to Address<a class="anchor-link" href="#5.2-What-the-Cleaning-Work-Had-to-Address">¶</a></h3><p>Can Olist identify orders at risk of late delivery at the time of order approval, using the order, product, payment, seller, and customer-location characteristics available at that point? The goal is to help Olist's operations and logistics teams flag high-risk orders early enough to prioritize monitoring before delays occur.</p>
-<p>Milestone 1 profiling found repeated order IDs in the item, payment, and review tables, missing and untranslated product categories, and non-positive payment values. Additional checks in Milestone 2 also uncovered messy seller city labels and timestamp anomalies. This milestone addresses all of these findings through cleaning, aggregation, and validated integration.</p>
+<h3 id="5.2-What-the-Cleaning-Work-Had-to-Address">5.2 What the Cleaning Work Had to Address<a class="anchor-link" href="#5.2-What-the-Cleaning-Work-Had-to-Address">¶</a></h3><p>Milestone 1 profiling found repeated order IDs in the item, payment, and review tables, missing and untranslated product categories, and non-positive payment values. Additional checks in Milestone 2 also uncovered messy seller city labels and timestamp anomalies. The cleaning, aggregation, and integration steps below address all of these findings.</p>
 <p>The target, <code>delivered_late</code>, is defined only for the 24,222 delivered orders with both an actual and an estimated delivery date, and under the preliminary timestamp comparison 1,918 of them (7.92%) were late. Post-approval information is kept for building the target and checking data quality, but it is excluded from the candidate predictors.</p>
 <h3 id="5.3-Cleaning-Decisions-Completed">5.3 Cleaning Decisions Completed<a class="anchor-link" href="#5.3-Cleaning-Decisions-Completed">¶</a></h3><ul>
 <li><strong>Text standardization:</strong> stripped spaces and set consistent case for customer and seller city and state, payment type, and product category so one real value is not split into several categories.</li>
@@ -10598,7 +10606,8 @@ Row counts unchanged after cleaning: True
 <div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Step 2: Extra derived variables (added after the starter ABT build)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"Summary statistics for the derived variables:</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+<span class="c1"># Step 2: Extra derived variables (added after the starter ABT build)</span>
 <span class="n">valid_price</span> <span class="o">=</span> <span class="n">abt</span><span class="p">[</span><span class="s2">"item_price_total"</span><span class="p">]</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">abt</span><span class="p">[</span><span class="s2">"item_price_total"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span>  <span class="c1"># avoids dividing by zero</span>
 <span class="n">abt</span><span class="p">[</span><span class="s2">"freight_to_price_ratio"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">abt</span><span class="p">[</span><span class="s2">"freight_total"</span><span class="p">]</span> <span class="o">/</span> <span class="n">valid_price</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
 <span class="n">abt</span><span class="p">[</span><span class="s2">"multi_seller_order"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">abt</span><span class="p">[</span><span class="s2">"seller_count"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s2">"Int64"</span><span class="p">)</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">abt</span><span class="p">[</span><span class="s2">"seller_count"</span><span class="p">]</span><span class="o">.</span><span class="n">notna</span><span class="p">())</span>
@@ -10614,6 +10623,14 @@ Row counts unchanged after cleaning: True
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Summary statistics for the derived variables:
+
+</pre>
+</div>
+</div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
@@ -10706,7 +10723,8 @@ Row counts unchanged after cleaning: True
 <div class="jp-InputPrompt jp-InputArea-prompt">In [12]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">abt_validation</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">({</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"ABT row-count and key-uniqueness validation:</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">abt_validation</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">({</span>
     <span class="s2">"orders_before_merges"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">orders</span><span class="p">),</span>
     <span class="s2">"abt_rows_after_merges"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">abt</span><span class="p">),</span>
     <span class="s2">"unique_order_ids"</span><span class="p">:</span> <span class="n">abt</span><span class="p">[</span><span class="s2">"order_id"</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">(),</span>
@@ -10730,6 +10748,14 @@ Row counts unchanged after cleaning: True
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>ABT row-count and key-uniqueness validation:
+
+</pre>
+</div>
+</div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
@@ -11192,7 +11218,8 @@ Row counts unchanged after cleaning: True
 <div class="jp-InputPrompt jp-InputArea-prompt">In [13]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Step 3: Row-count and duplicate-key checks after EACH major join</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"Row counts after each major join, with the expected count:</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+<span class="c1"># Step 3: Row-count and duplicate-key checks after EACH major join</span>
 <span class="n">merge_log</span> <span class="o">=</span> <span class="p">[]</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">log_step</span><span class="p">(</span><span class="n">step</span><span class="p">,</span> <span class="n">df</span><span class="p">,</span> <span class="n">expected_rows</span><span class="p">):</span>
@@ -11239,6 +11266,14 @@ Row counts unchanged after cleaning: True
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Row counts after each major join, with the expected count:
+
+</pre>
+</div>
+</div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
@@ -11341,7 +11376,8 @@ Row counts unchanged after cleaning: True
 <div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Step 4: Missingness after integration, with the reason for each gap</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"Missing values in the ABT after integration, with the reason for each gap:</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+<span class="c1"># Step 4: Missingness after integration, with the reason for each gap</span>
 <span class="n">missing_after</span> <span class="o">=</span> <span class="n">abt</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
 <span class="n">missing_after</span> <span class="o">=</span> <span class="n">missing_after</span><span class="p">[</span><span class="n">missing_after</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">to_frame</span><span class="p">(</span><span class="s2">"missing_rows"</span><span class="p">)</span>
 <span class="n">missing_after</span><span class="p">[</span><span class="s2">"missing_pct"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">missing_after</span><span class="p">[</span><span class="s2">"missing_rows"</span><span class="p">]</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">abt</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
@@ -11379,6 +11415,14 @@ Row counts unchanged after cleaning: True
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Missing values in the ABT after integration, with the reason for each gap:
+
+</pre>
+</div>
+</div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
@@ -11611,7 +11655,7 @@ Late rate if same-day deliveries counted as on time: 6.57%
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="SQL-Validation-Connected-to-the-ABT">SQL Validation Connected to the ABT<a class="anchor-link" href="#SQL-Validation-Connected-to-the-ABT">¶</a></h3><p>The project milestone asks for database or SQL work that supports the workflow. This in-memory SQLite check verifies the order-level ABT row count, key uniqueness, and target eligibility without creating another permanent database file.</p>
+<h3 id="SQL-Validation-Connected-to-the-ABT">SQL Validation Connected to the ABT<a class="anchor-link" href="#SQL-Validation-Connected-to-the-ABT">¶</a></h3><p>SQL provides an independent check on the integrated ABT. This in-memory SQLite query verifies the order-level row count, key uniqueness, and target eligibility without creating a permanent database file. This in-memory SQLite check verifies the order-level ABT row count, key uniqueness, and target eligibility without creating another permanent database file.</p>
 </div>
 </div>
 </div>
@@ -12523,7 +12567,7 @@ Saved: /workspaces/ban6003-olist-term-project-mariapatriciaison/outputs/olist_da
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="8.-Modeling-or-Analytical-Method">8. Modeling or Analytical Method<a class="anchor-link" href="#8.-Modeling-or-Analytical-Method">¶</a></h2><p><strong>Business objective:</strong> identify orders at risk of late delivery at order approval, early enough for the operations team to monitor them and contact the customer.</p>
 <p><strong>Target/outcome:</strong> <code>delivered_late</code>, a binary flag that is 1 when an order arrives on a later calendar day than its estimated delivery date. It is defined for the 24,222 orders with a delivered status and both dates present.</p>
-<p><strong>Target definition change made in this milestone.</strong> In Milestone 2 the target compared full timestamps. On inspection, <code>order_estimated_delivery_date</code> is stored at 00:00:00 for all 25,000 rows, which supports interpreting it as a promised delivery day rather than a midnight deadline. Comparing timestamps therefore classified every order that arrived on its promised day as late. 326 orders were affected. I now compare calendar dates with <code>.dt.normalize()</code>, which moves the late count from 1,918 (7.92%) to 1,592 (6.57%). Both versions appear in the sensitivity check above, and <code>outputs/olist_preliminary_abt.csv</code> preserves the Milestone 2 version.</p>
+<p><strong>Target definition change made during this project.</strong> In Milestone 2 the target compared full timestamps. On inspection, <code>order_estimated_delivery_date</code> is stored at 00:00:00 for all 25,000 rows, which supports interpreting it as a promised delivery day rather than a midnight deadline. Comparing timestamps therefore classified every order that arrived on its promised day as late. 326 orders were affected. I now compare calendar dates with <code>.dt.normalize()</code>, which moves the late count from 1,918 (7.92%) to 1,592 (6.57%). Both versions appear in the sensitivity check above, and <code>outputs/olist_preliminary_abt.csv</code> preserves the Milestone 2 version.</p>
 <p><strong>Prediction timing:</strong> order approval, before carrier handoff. Only information available at that moment may be used.</p>
 <p><strong>Feature variables:</strong> the 20 columns marked <code>Candidate Predictor</code> in the data dictionary, split into 17 numeric and 3 categorical:</p>
 <ul>
