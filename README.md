@@ -1,7 +1,9 @@
 # Predicting Late Deliveries in Olist E-Commerce
 
 **BAN 6003: Data Management and Analytics Integration**
+
 **Final Project, Option 2: Olist E-Commerce Orders**
+
 **Maria Patricia Ison, Fall 2026**
 
 This repository contains the final project for BAN 6003: an end-to-end data management and analytics workflow that integrates nine Olist source tables into an order-level analytic base table, then uses it to predict whether an order will be delivered after its promised date.
